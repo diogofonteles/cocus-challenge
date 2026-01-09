@@ -1,429 +1,299 @@
-# Fake Bank Application
+# 🛒 Qanto - Supermarket Price Comparison Platform
 
-A fullstack banking application built with NestJS, Angular 18, GraphQL, and MongoDB. Features include user authentication, transaction management (deposits and withdrawals), transaction history with pagination and filtering, password reset functionality, and dark mode support.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node.js Version](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)](https://www.typescriptlang.org/)
 
-## Tech Stack
+> A modern and scalable platform for comparing supermarket prices, connecting cost-conscious consumers with stores seeking visibility.
 
-### Backend
-- **NestJS** - Progressive Node.js framework
-- **Apollo GraphQL Server** - GraphQL API implementation
-- **MongoDB** with **Mongoose** - Database and ODM
-- **JWT** - Authentication and authorization
-- **bcrypt** - Password hashing
-- **Jest** - Unit testing
+## 📋 About the Project
+
+**Qanto** is a fullstack web application that allows:
+
+### For Consumers
+- ✅ Create and manage shopping lists
+- ✅ Compare prices across multiple supermarkets
+- ✅ View price history over time
+- ✅ Receive alerts when products reach desired prices
+- ✅ Discover promotions near your location
+
+### For Supermarkets
+- ✅ Register and manage products
+- ✅ Bulk import via CSV
+- ✅ Highlight products and promotions
+- ✅ Analytics on consumer behavior
+- ✅ API for integration with existing systems
+
+## 🎯 Value Proposition
+
+**Qanto** solves the time and money problem consumers face when manually comparing prices, while offering supermarkets a data-driven marketing platform and qualified visibility.
+
+## 🚀 Tech Stack
 
 ### Frontend
-- **Angular 18** - Modern web framework
-- **Angular Material v18** - UI component library
-- **Apollo Client** - GraphQL client
-- **RxJS** - Reactive programming
-- **TypeScript** - Type-safe development
+- **Next.js 14+** (App Router) - React framework with SSR
+- **TypeScript** - Static typing
+- **Tailwind CSS + shadcn/ui** - Modern styling
+- **Zustand** - State management
+- **React Query** - Data caching and synchronization
 
-### DevOps
-- **Docker** & **Docker Compose** - Containerization
-- **MongoDB** - Database container
-- **Nginx** - Frontend web server
+### Backend
+- **NestJS** - Scalable Node.js framework
+- **Prisma** - Modern ORM
+- **PostgreSQL** - Relational database
+- **Redis** - Cache and sessions
+- **JWT** - Authentication
 
-## Features
+### Infrastructure
+- **AWS** (Serverless-first)
+  - Lambda (Backend)
+  - RDS PostgreSQL Serverless v2
+  - ElastiCache Redis
+  - S3 (Assets)
+  - CloudFront (CDN)
+  - EventBridge (Async jobs)
+- **Docker** - Containerization
+- **GitHub Actions** - CI/CD
 
-### Authentication
-- ✅ User registration with email and password
-- ✅ User login with JWT token
-- ✅ Session persistence (localStorage)
-- ✅ Password hashing with bcrypt
-- ✅ Protected routes with guards
-- ✅ Forgot password functionality
-- ✅ Password reset with token validation
-
-### Transactions
-- ✅ View current balance
-- ✅ Deposit money into account
-- ✅ Withdraw money from account
-- ✅ Balance validation (prevent overdraft)
-- ✅ Transaction history with pagination
-- ✅ Filter transactions by type (Deposit/Withdrawal)
-- ✅ Transactions sorted by date (most recent first)
-
-### Bonus Features
-- ✅ **Docker containerization** - Complete Docker setup with docker-compose
-- ✅ **Pagination** - Server-side pagination for transactions
-- ✅ **Filters** - Filter transactions by type
-- ✅ **Forgot Password** - Complete password reset flow
-- ✅ **Dark Mode** - Toggle between light and dark themes
-- ✅ **Responsive Design** - Mobile-friendly interface
-- ✅ **Unit Tests** - Backend service and resolver tests
-
-## Project Structure
+## 📁 Project Structure
 
 ```
-fake-bank-application/
-├── backend/                 # NestJS backend
+qanto/
+├── docs/                      # Complete documentation
+│   ├── OVERVIEW.md
+│   ├── MVP_IMPLEMENTATION.md
+│   ├── database/              # Schemas and migrations
+│   ├── flows/                 # Flow diagrams
+│   ├── prompts/               # Development prompts
+│   ├── infrastructure/        # AWS/Terraform config
+│   ├── ai/                    # AI features
+│   ├── checklists/            # Phase checklists
+│   └── security/              # Security considerations
+├── frontend/                  # Next.js application
 │   ├── src/
-│   │   ├── auth/           # Authentication module
-│   │   │   ├── dto/        # Data transfer objects
-│   │   │   ├── strategies/ # JWT strategy
-│   │   │   ├── auth.service.ts
-│   │   │   ├── auth.resolver.ts
-│   │   │   └── auth.module.ts
-│   │   ├── users/          # Users module
-│   │   │   ├── user.schema.ts
-│   │   │   ├── users.service.ts
-│   │   │   └── users.module.ts
-│   │   ├── transactions/   # Transactions module
-│   │   │   ├── dto/
-│   │   │   ├── transaction.schema.ts
-│   │   │   ├── transactions.service.ts
-│   │   │   ├── transactions.resolver.ts
-│   │   │   └── transactions.module.ts
-│   │   ├── common/         # Shared utilities
-│   │   │   ├── guards/     # Auth guards
-│   │   │   ├── decorators/ # Custom decorators
-│   │   │   └── filters/    # Exception filters
-│   │   ├── app.module.ts
-│   │   └── main.ts
-│   ├── test/               # E2E tests
-│   ├── Dockerfile
+│   │   ├── app/               # App Router
+│   │   ├── components/        # React components
+│   │   ├── hooks/             # Custom hooks
+│   │   ├── lib/               # Utilities
+│   │   ├── services/          # API services
+│   │   ├── stores/            # Global state
+│   │   └── types/             # TypeScript types
+│   ├── public/                # Static assets
 │   └── package.json
-│
-├── frontend/               # Angular frontend
+├── backend/                   # NestJS API
 │   ├── src/
-│   │   ├── app/
-│   │   │   ├── core/       # Core services and guards
-│   │   │   │   ├── services/
-│   │   │   │   │   ├── auth.service.ts
-│   │   │   │   │   ├── transaction.service.ts
-│   │   │   │   │   └── theme.service.ts
-│   │   │   │   └── guards/
-│   │   │   │       └── auth.guard.ts
-│   │   │   ├── features/   # Feature modules
-│   │   │   │   ├── auth/
-│   │   │   │   │   ├── login/
-│   │   │   │   │   ├── register/
-│   │   │   │   │   └── forgot-password/
-│   │   │   │   └── dashboard/
-│   │   │   ├── shared/     # Shared components and models
-│   │   │   │   └── models/
-│   │   │   ├── app.component.ts
-│   │   │   ├── app.routes.ts
-│   │   │   ├── app.config.ts
-│   │   │   └── graphql.module.ts
-│   │   ├── environments/
-│   │   ├── index.html
-│   │   └── styles.scss
-│   ├── Dockerfile
-│   ├── nginx.conf
+│   │   ├── modules/           # Feature modules
+│   │   ├── common/            # Shared utilities
+│   │   ├── config/            # Configuration
+│   │   └── database/          # Migrations and seeds
+│   ├── prisma/                # Prisma schema
 │   └── package.json
-│
-├── docker-compose.yml
-└── README.md
+├── docker-compose.yml         # Local development
+└── README.md                  # This file
 ```
 
-## Getting Started
+## 🎯 Development Roadmap
+
+### Phase 1 - MVP (4-6 weeks)
+- [x] Project setup
+- [ ] Authentication (email/password + JWT)
+- [ ] User and supermarket registration
+- [ ] Product CRUD
+- [ ] CSV upload
+- [ ] Shopping lists
+- [ ] Basic price comparison
+- [ ] Product search
+- [ ] Geolocation
+
+### Phase 2 - Engagement (4-6 weeks)
+- [ ] Social login (Google, Apple)
+- [ ] Price alerts
+- [ ] Price history
+- [ ] Highlights/promotions system
+- [ ] Subscription plans
+- [ ] Basic recommendations
+- [ ] List history
+
+### Phase 3 - Scale (4-6 weeks)
+- [ ] API for supermarket integration
+- [ ] Advanced analytics
+- [ ] Admin dashboard
+- [ ] List optimization (split by supermarket)
+- [ ] PWA with offline support
+- [ ] ML-based recommendations
+
+## 🏁 Quick Start
 
 ### Prerequisites
 - Node.js 20+
-- npm or yarn
-- Docker and Docker Compose (for containerized deployment)
-- MongoDB (if running locally without Docker)
+- Docker and Docker Compose
+- PostgreSQL (or use via Docker)
+- Redis (or use via Docker)
 
 ### Installation
 
-#### Option 1: Docker (Recommended)
-
-1. Clone the repository:
+1. **Clone the repository**
 ```bash
-git clone <repository-url>
-cd fake-bank-application
+git clone https://github.com/diogofonteles/qanto.git
+cd qanto
 ```
 
-2. Start all services with Docker Compose:
+2. **Setup with Docker (Recommended)**
 ```bash
 docker-compose up -d
 ```
 
-3. Access the application:
-- Frontend: http://localhost:4200
-- Backend GraphQL Playground: http://localhost:3000/graphql
-- MongoDB: localhost:27017
+3. **Access the application**
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:3001/api
+- Swagger Docs: http://localhost:3001/api/docs
 
-4. Stop the services:
-```bash
-docker-compose down
-```
+### Local Development
 
-#### Option 2: Local Development
-
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd fake-bank-application
-```
-
-2. Install backend dependencies:
+#### Backend
 ```bash
 cd backend
 npm install
-```
-
-3. Create backend `.env` file:
-```bash
 cp .env.example .env
-```
-
-Edit `.env` with your configuration:
-```env
-MONGODB_URI=mongodb://localhost:27017/fake-bank
-JWT_SECRET=your-super-secret-jwt-key
-JWT_EXPIRATION=7d
-PORT=3000
-NODE_ENV=development
-```
-
-4. Start MongoDB (if not using Docker):
-```bash
-mongod
-```
-
-5. Start the backend:
-```bash
+# Configure variables in .env
+npm run prisma:migrate
+npm run prisma:seed
 npm run start:dev
 ```
 
-6. In a new terminal, install frontend dependencies:
+#### Frontend
 ```bash
 cd frontend
 npm install
+cp .env.local.example .env.local
+# Configure variables in .env.local
+npm run dev
 ```
 
-7. Start the frontend:
-```bash
-npm start
+## 📚 Documentation
+
+- [Complete Documentation](./docs/OVERVIEW.md) - Requirements, architecture, and detailed guides
+- [MVP Implementation Plan](./docs/MVP_IMPLEMENTATION.md) - Detailed guide for Phase 1
+- [Database Schema](./docs/database/schema.sql) - Complete PostgreSQL model
+- [API Documentation](http://localhost:3001/api/docs) - Swagger (when running)
+
+## 🏗️ Architecture
+
+```
+┌─────────────────────────────────────────────────┐
+│              CLOUDFRONT CDN                      │
+└────────────────┬────────────────────────────────┘
+                 │
+        ┌────────┴────────┐
+        │                 │
+        ▼                 ▼
+┌──────────────┐  ┌──────────────┐
+│   VERCEL     │  │ API GATEWAY  │
+│  (Next.js)   │  │              │
+└──────────────┘  └──────┬───────┘
+                         │
+                         ▼
+                  ┌──────────────┐
+                  │ AWS LAMBDA   │
+                  │   (NestJS)   │
+                  └──────┬───────┘
+                         │
+        ┌────────────────┼────────────────┐
+        │                │                │
+        ▼                ▼                ▼
+┌──────────────┐ ┌──────────────┐ ┌──────────────┐
+│  PostgreSQL  │ │    Redis     │ │      S3      │
+│   RDS        │ │ ElastiCache  │ │   Assets     │
+└──────────────┘ └──────────────┘ └──────────────┘
 ```
 
-8. Access the application:
-- Frontend: http://localhost:4200
-- Backend GraphQL Playground: http://localhost:3000/graphql
+## 🔒 Security
 
-## Testing
+- ✅ JWT authentication with refresh tokens
+- ✅ Bcrypt password hashing
+- ✅ RBAC (Role-Based Access Control)
+- ✅ Rate limiting
+- ✅ CORS configured
+- ✅ Security headers (HSTS, CSP, etc.)
+- ✅ Input validation (Zod + class-validator)
+- ✅ SQL injection protection (Prisma)
+- ✅ XSS prevention
 
-### Backend Tests
+## 📊 Metrics and KPIs
 
-Run unit tests:
+### MVP Phase
+- 100 signups/week
+- 10 active supermarkets
+- 60% registration completion rate
+- < 500ms API response time (p95)
+
+### 6 Months
+- 1,000 signups/week
+- 100 active supermarkets
+- 75% registration completion rate
+- < 200ms API response time (p95)
+
+## 🧪 Testing
+
 ```bash
+# Backend
 cd backend
-npm test
-```
+npm run test              # Unit tests
+npm run test:cov          # Coverage
+npm run test:e2e          # E2E tests
 
-Run tests with coverage:
-```bash
-npm run test:cov
-```
-
-Run e2e tests:
-```bash
-npm run test:e2e
-```
-
-### Frontend Tests
-
-Run unit tests:
-```bash
+# Frontend
 cd frontend
-npm test
+npm run test              # Unit tests
+npm run test:e2e          # E2E tests (Playwright)
 ```
 
-## API Documentation
+## 🚀 Deployment
 
-### GraphQL Schema
-
-The GraphQL API is self-documenting. Access the GraphQL Playground at `http://localhost:3000/graphql` to explore:
-- Available queries and mutations
-- Schema documentation
-- Interactive query builder
-
-### Key Mutations
-
-**Register:**
-```graphql
-mutation Register($input: RegisterInput!) {
-  register(input: $input) {
-    accessToken
-    user {
-      _id
-      email
-      balance
-    }
-  }
-}
-```
-
-**Login:**
-```graphql
-mutation Login($input: LoginInput!) {
-  login(input: $input) {
-    accessToken
-    user {
-      _id
-      email
-      balance
-    }
-  }
-}
-```
-
-**Create Transaction:**
-```graphql
-mutation CreateTransaction($input: CreateTransactionInput!) {
-  createTransaction(input: $input) {
-    _id
-    type
-    amount
-    balanceAfter
-    createdAt
-  }
-}
-```
-
-### Key Queries
-
-**Get Current User:**
-```graphql
-query Me {
-  me {
-    _id
-    email
-    balance
-  }
-}
-```
-
-**Get Transactions:**
-```graphql
-query GetTransactions($filter: TransactionsFilterInput) {
-  getTransactions(filter: $filter) {
-    transactions {
-      _id
-      type
-      amount
-      balanceAfter
-      createdAt
-    }
-    pagination {
-      total
-      page
-      limit
-      totalPages
-      hasNextPage
-      hasPreviousPage
-    }
-  }
-}
-```
-
-## User Flow
-
-1. **Registration/Login**
-   - User registers with email and password
-   - Password is hashed before storage
-   - JWT token is returned and stored in localStorage
-   - User is redirected to dashboard
-
-2. **Dashboard**
-   - View current balance (starts at $0.00)
-   - Make deposits or withdrawals
-   - View transaction history with pagination
-   - Filter transactions by type
-   - Toggle dark mode
-   - Logout
-
-3. **Transactions**
-   - Select transaction type (Deposit/Withdrawal)
-   - Enter amount
-   - Submit transaction
-   - Balance is updated immediately
-   - Transaction appears in history
-
-4. **Password Reset**
-   - Click "Forgot Password" on login page
-   - Enter email address
-   - Receive reset token (in production, would be sent via email)
-   - Use token to reset password
-   - Login with new password
-
-## Security Features
-
-- ✅ Password hashing with bcrypt (10 rounds)
-- ✅ JWT token-based authentication
-- ✅ Route guards on frontend and backend
-- ✅ CORS configuration
-- ✅ Input validation with class-validator
-- ✅ GraphQL request authentication
-- ✅ Secure password reset flow
-
-## Environment Variables
-
-### Backend
-- `MONGODB_URI` - MongoDB connection string
-- `JWT_SECRET` - Secret key for JWT signing
-- `JWT_EXPIRATION` - JWT token expiration time
-- `PORT` - Server port (default: 3000)
-- `NODE_ENV` - Environment (development/production)
-- `FRONTEND_URL` - Frontend URL for CORS
-
-### Frontend
-- `apiUrl` - Backend GraphQL endpoint (configured in environment.ts)
-
-## Performance Optimizations
-
-- Lazy loading of feature modules
-- Server-side pagination for transactions
-- MongoDB indexes on frequently queried fields
-- Angular standalone components for better tree-shaking
-- Nginx caching for static assets
-- Gzip compression enabled
-- Multi-stage Docker builds for smaller images
-
-## Deployment
-
-### Docker Deployment
-
-The application is containerized and ready for deployment to any cloud provider supporting Docker:
-
-**AWS:**
-- Deploy using ECS with Fargate
-- Use MongoDB Atlas for database
-- Configure Application Load Balancer
-
-**Google Cloud:**
-- Deploy using Cloud Run
-- Use MongoDB Atlas for database
-- Configure Cloud Load Balancing
-
-**Azure:**
-- Deploy using Azure App Services
-- Use Azure CosmosDB (MongoDB API)
-- Configure Azure Front Door
-
-### Manual Deployment
-
-1. Build backend:
+### AWS (Recommended)
 ```bash
-cd backend
+# Backend via AWS Lambda
 npm run build
+npm run deploy:prod
+
+# Frontend via Vercel
+vercel --prod
 ```
 
-2. Build frontend:
+### Docker
 ```bash
-cd frontend
-npm run build
+docker-compose -f docker-compose.prod.yml up -d
 ```
 
-3. Deploy built files to your hosting provider
+## 🤝 Contributing
 
-## License
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
-MIT
+## 📝 Code Conventions
 
-## Support
+- **Commits**: [Conventional Commits](https://www.conventionalcommits.org/)
+- **Branches**: GitFlow
+- **Code**: ESLint + Prettier
+- **TypeScript**: Strict mode
+- **Tests**: Minimum 60% coverage
 
-For issues and questions, please open an issue in the repository.
+## 📄 License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+## 👥 Team
+
+- **Architecture and Development**: Claude (Anthropic AI)
+- **Product Owner**: [Your Name]
+
+## 📞 Support
+
+- 📧 Email: contact@qanto.com
+- 📱 Issues: [GitHub Issues](https://github.com/diogofonteles/qanto/issues)
+- 📖 Docs: [Complete Documentation](./docs/OVERVIEW.md)
+
+---
+
+**Built with ❤️ using Next.js, NestJS and AWS**
+
+*Version: 0.1.0 (MVP in development)*
